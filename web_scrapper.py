@@ -12,7 +12,23 @@ response = requests.get(url_text, headers=headers)
 if response.status_code == 200:
     html_text = response.text
     soup = BeautifulSoup(html_text, "html.parser")
-    print(soup.prettify())
+    hotel_cards=soup.find_all('div',attrs={'data-testid':'property-card'})
+
+    for hotel_card in hotel_cards:
+        hotel_name = hotel_card.find('div',class_='b87c397a13').string.strip()
+        hotel_price = hotel_card.find('span',attrs={'data-testid':'price-and-discounted-price'}).string.strip()
+        hotel_location = hotel_card.find('span',class_='d823fbbeed f9b3563dd4').string.strip()
+        hotel_rating = hotel_card.find('div',class_='f63b14ab7a f546354b44 becbee2f63').text.strip()
+        hotel_score = hotel_card.find('div',class_='f63b14ab7a dff2e52086').text.strip()
+        hotel_reviews = hotel_card.find('div',class_='fff1944c52 fb14de7f14 eaa8455879').text.split(" ")[0].strip()
+        print(hotel_name,hotel_price,hotel_location)
+        print(hotel_rating)
+        print(hotel_score)
+        print(hotel_reviews)
+        print("")
+    
+
+
 elif response.status_code == 202:
     print("bot blocked by website")
 else:
