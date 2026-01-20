@@ -21,7 +21,7 @@ if response.status_code == 200:
         hotel_rating = hotel_card.find('div',class_='f63b14ab7a f546354b44 becbee2f63').text.strip()
         hotel_score = hotel_card.find('div',class_='f63b14ab7a dff2e52086').text.strip()
         hotel_reviews = hotel_card.find('div',class_='fff1944c52 fb14de7f14 eaa8455879').text.split(" ")[0].strip()
-        hotel_url = hotel_card.find('a')
+        hotel_url = hotel_card.find('a').get('href')
         print(hotel_name,hotel_price,hotel_location)
         print(hotel_rating)
         print(hotel_score)
