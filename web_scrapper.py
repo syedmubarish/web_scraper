@@ -1,9 +1,11 @@
 import requests
 from bs4 import BeautifulSoup
 import csv
+import time
 
 
-url_text = "https://www.booking.com/searchresults.en-gb.html?ss=Cochin%2C+India&efdco=1&label=en-in-booking-desktop-CmH43mrsjzqEEFQPgVycoAS652796016141%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-65526620%3Alp9149027%3Ali%3Adec%3Adm&aid=2311236&lang=en-gb&sb=1&src_elem=sb&src=index&dest_id=-2093645&dest_type=city&checkin=2026-01-26&checkout=2026-01-27&group_adults=2&no_rooms=1&group_children=0"
+
+# url_text = "https://www.booking.com/searchresults.en-gb.html?ss=Cochin%2C+India&efdco=1&label=en-in-booking-desktop-CmH43mrsjzqEEFQPgVycoAS652796016141%3Apl%3Ata%3Ap1%3Ap2%3Aac%3Aap%3Aneg%3Afi%3Atikwd-65526620%3Alp9149027%3Ali%3Adec%3Adm&aid=2311236&lang=en-gb&sb=1&src_elem=sb&src=index&dest_id=-2093645&dest_type=city&checkin=2026-01-26&checkout=2026-01-27&group_adults=2&no_rooms=1&group_children=0"
 
 headers = {
     "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/133.0.0.0 Safari/537.36"
@@ -12,8 +14,9 @@ headers = {
 def web_scrapper(web_url,filename):
 
     response = requests.get(web_url, headers=headers)
-
     if response.status_code == 200:
+        print("Started scrapping")
+        time.sleep(3)
         html_text = response.text
         soup = BeautifulSoup(html_text, "html.parser")
         hotel_cards = soup.find_all("div", attrs={"data-testid": "property-card"})
@@ -86,4 +89,7 @@ def web_scrapper(web_url,filename):
         print("Unsuccesful connection")
 
 if __name__ == "__main__":
-    web_scrapper(url_text,"f1")
+    url = input("Please enter the url : ")
+    filename = input("Please enter the filename you want to save as :")
+    web_scrapper(url,filename)
+    print(f"CSV file is saved as {filename}")
